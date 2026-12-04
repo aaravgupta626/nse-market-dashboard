@@ -1,0 +1,6 @@
+yfinance>=1.8
+pandas>=2.0
+tabulate>=0.9
+# nbformat / nbclient / ipykernel only needed to re-execute notebooks/nse_market_dashboard.ipynb
+nbformat>=5.9
+nbclient>=0.8
