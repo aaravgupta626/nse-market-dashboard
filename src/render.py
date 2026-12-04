@@ -18,17 +18,17 @@ DISPLAY_COLUMNS = ["Symbol", "Price", "Change", "Change %", "Day High", "Day Low
 
 
 def _fmt_price(value) -> str:
-    return f"₹{value:,.2f}" if pd.notna(value) else "—"
+    return f"₹{value:,.2f}" if pd.notna(value) else "-"
 
 
 def _fmt_signed(value) -> str:
     if pd.isna(value):
-        return "—"
+        return "-"
     return f"{value:+,.2f}"
 
 
 def _fmt_int(value) -> str:
-    return f"{int(value):,}" if pd.notna(value) else "—"
+    return f"{int(value):,}" if pd.notna(value) else "-"
 
 
 def format_table(df: pd.DataFrame, top: int | None = None) -> str:
@@ -82,5 +82,5 @@ def format_summary(df: pd.DataFrame) -> list[str]:
         )
     missing = df[df["Status"] != "ok"]
     for _, row in missing.iterrows():
-        lines.append(f"Note: {row['Symbol']} — {row['Status']}")
+        lines.append(f"Note: {row['Symbol']} - {row['Status']}")
     return lines

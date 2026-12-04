@@ -2,23 +2,23 @@
 
 What actually works (verified 2026-12-04, yfinance 1.8.0, from this machine)
 ------------------------------------------------------------------------
-* ``Ticker.history(period="1d", interval="1m")`` — the last 1-minute bar's
+* ``Ticker.history(period="1d", interval="1m")`` - the last 1-minute bar's
   close is the last traded price; the day's bars give high/low/volume.
   This is the call the second and third source notebooks already used, and
   it still works.
-* ``yf.download(tickers, period="1d", interval="1m", group_by="ticker")`` —
+* ``yf.download(tickers, period="1d", interval="1m", group_by="ticker")`` -
   the same data for a whole board in one request. Used for the default
   47-stock snapshot.
-* ``Ticker.history(period="5d", interval="1d")`` — daily closes, from which
+* ``Ticker.history(period="5d", interval="1d")`` - daily closes, from which
   the previous trading day's close is taken so "Change %" is the real
   day-on-day move.
 
-What does NOT work — and why the original dashboard showed all-None prices
+What does NOT work - and why the original dashboard showed all-None prices
 ------------------------------------------------------------------------
 * ``Ticker.fast_info`` returns ``last_price=None`` / ``previous_close=None``
   / ``market_cap=None`` for every NSE ticker tested (``^NSEI``,
   ``RELIANCE.NS``, ``TCS.NS``). The original's third loop built its whole
-  table — price, change, market cap — from ``fast_info`` and therefore
+  table - price, change, market cap - from ``fast_info`` and therefore
   printed a 15-row table of ``None``. ``fast_info`` is not used anywhere in
   this repo; the market-cap column it fed is dropped (it was never real).
 * ``Ticker.info["currentPrice"]`` (the first notebook cell's approach) is a
@@ -26,7 +26,7 @@ What does NOT work — and why the original dashboard showed all-None prices
   but is slow, rate-limited, and unnecessary now that ``history()`` gives
   the same price from the bulk download.
 
-Change % — a real fix, not just a reformat
+Change % - a real fix, not just a reformat
 ------------------------------------------
 The original's first two loops computed "Change %" against the *previous
 1-minute bar* (``iloc[-2]``), i.e. a 1-minute move mislabelled as the day's
@@ -37,7 +37,7 @@ Rate limits
 -----------
 Yahoo rate-limits aggressively from shared IPs: this machine saw HTTP 429
 from the chart API and curl timeouts during the build. Polling 47 symbols
-every 1–2 seconds — as the original's loops did — is exactly what gets a
+every 1–2 seconds - as the original's loops did - is exactly what gets a
 client throttled. The dashboard therefore defaults to a 60-second refresh,
 warns below 30 seconds, fetches the whole board in one bulk request per
 refresh, and retries a failed refresh once after a short backoff instead
@@ -223,7 +223,7 @@ def fetch_snapshot(symbols: list, interval: str = "1m") -> pd.DataFrame:
         raise RuntimeError(
             "no prices could be fetched for any symbol "
             f"(last error: {last_error!r}). Yahoo Finance may be rate-limiting "
-            "this network — wait a few minutes and retry, or run with --demo."
+            "this network - wait a few minutes and retry, or run with --demo."
         )
     return df.sort_values(
         "Change %", ascending=False, na_position="last"

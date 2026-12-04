@@ -1,7 +1,7 @@
 """Demo mode: render the bundled sample snapshot without touching the network.
 
 The sample is a real snapshot captured from Yahoo Finance during the build
-(see ``data/README.md`` for the capture timestamp), not fabricated prices —
+(see ``data/README.md`` for the capture timestamp), not fabricated prices -
 ``--demo`` exists so the dashboard can be run and reviewed when Yahoo is
 rate-limiting the network, which it does regularly from shared IPs.
 """

@@ -3,11 +3,11 @@
 The NIFTY 50 list is the one from the original notebook (Oct 2025), with two
 documented corrections:
 
-* ``TCS.NS`` added — TCS is a NIFTY 50 heavyweight and appears in the
+* ``TCS.NS`` added - TCS is a NIFTY 50 heavyweight and appears in the
   notebook's own 5-stock table and in the fast_info loops, but was missing
   from the 47-ticker list in the dashboard cell. Its omission was plainly
   an oversight, not a choice.
-* ``TATAMOTORS.NS`` removed — Yahoo Finance returns HTTP 404 for it
+* ``TATAMOTORS.NS`` removed - Yahoo Finance returns HTTP 404 for it
   ("Quote not found ... symbol may be delisted"). Tata Motors demerged in
   late 2025; the old ticker no longer resolves. It is kept out of the
   default list rather than shipped as a permanently dead row. Passing it
