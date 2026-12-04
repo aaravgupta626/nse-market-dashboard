@@ -12,7 +12,7 @@ capture: 2026-12-04 15:29 IST.
 * Breadth: 22 up / 26 down / 0 flat
 * Top gainer: HCLTECH ₹1,438.80 (+4.37%); top loser: ULTRACEMCO ₹11,869.00 (−2.90%)
 
-These are genuine captured prices, not fabricated demo data — the file is
+These are genuine captured prices, not fabricated demo data - the file is
 the output of `python dashboard.py --once` from the build, with only the
 `Captured At` column removed. It exists so `--demo` can show the dashboard
 working when Yahoo is rate-limiting the network (HTTP 429 from shared IPs
