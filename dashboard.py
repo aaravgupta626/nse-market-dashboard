@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Live NSE market dashboard — one polling loop for the whole board.
+"""Live NSE market dashboard - one polling loop for the whole board.
 
 Rebuilt from three near-identical 2021 notebooks (a NIFTY 50 dashboard, a
 4-symbol screener, and a single-stock spot-price fetcher) that each ran
@@ -155,7 +155,7 @@ def run(args: argparse.Namespace) -> int:
 
             if iterations > 1 and not args.no_clear and sys.stdout.isatty():
                 _clear_screen()
-            print(f"NSE Market Dashboard — {stamp}  ({source})")
+            print(f"NSE Market Dashboard - {stamp}  ({source})")
             for line in format_summary(df):
                 print(line)
             print(format_table(df, top=args.top or None))

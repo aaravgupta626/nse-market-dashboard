@@ -2,7 +2,7 @@
 
 A live NIFTY 50 movers board for the terminal: one polling loop, one bulk
 Yahoo Finance request per refresh, a ranked table of prices, day changes,
-day ranges, and volume — plus the index itself as the benchmark row.
+day ranges, and volume - plus the index itself as the benchmark row.
 
 Rebuilt from three near-identical 2021 notebooks (a NIFTY 50 dashboard, a
 4-symbol screener, and a single-stock spot-price fetcher) that each ran
@@ -11,7 +11,7 @@ tool. This repo is the deduped, fixed, runnable version of all three.
 
 ## Verified live results
 
-Captured 2026-12-04 at 10:51 UTC (16:21 IST), just after the NSE close —
+Captured 2026-12-04 at 10:51 UTC (16:21 IST), just after the NSE close -
 prices are the day's closing prices. Full output in
 [`results/live_run_2026-12-04.txt`](results/live_run_2026-12-04.txt),
 machine-readable snapshot in
@@ -27,7 +27,7 @@ A second run minutes later reproduced every number exactly.
 | Spot checks | RELIANCE ₹1,341.60 (+0.44%), TCS ₹2,546.00 (+1.84%), INFY ₹1,171.30 (+1.69%), HDFCBANK ₹862.10 (+0.01%) |
 
 ```
-NSE Market Dashboard — 2026-12-04 10:51:01  (live via yfinance)
+NSE Market Dashboard - 2026-12-04 10:51:01  (live via yfinance)
 NIFTY 50: ₹25,698.90 (+50.40, +0.20% vs prev close)
 Breadth: 22 up / 26 down / 0 flat (48 symbols quoted)
 Top gainer: HCLTECH +4.37%  |  Top loser: ULTRACEMCO -2.90%
@@ -75,11 +75,11 @@ The originals had three near-identical infinite loops (60 s, 2 s, and 1 s
 refresh) spread across cells, plus a fourth in the screener notebook. There
 is now exactly one loop, in `dashboard.py`, and it stops: `--once`,
 `--iterations`, `--max-minutes`, or Ctrl+C (caught, exits with a summary
-line). The 1–2 s refresh rates are gone — see rate limits below.
+line). The 1–2 s refresh rates are gone - see rate limits below.
 
 ### What yfinance actually returns (verified 2026-12-04, yfinance 1.8.0)
 
-* **Works:** `Ticker.history(period="1d", interval="1m")` — last 1-minute
+* **Works:** `Ticker.history(period="1d", interval="1m")` - last 1-minute
   bar's close is the last traded price; the day's bars give high/low/volume.
   `yf.download(tickers, period="1d", interval="1m", group_by="ticker")` is
   the same data for the whole board in one request. `history(period="5d",
@@ -88,7 +88,7 @@ line). The 1–2 s refresh rates are gone — see rate limits below.
 * **Does not work:** `Ticker.fast_info` returns `last_price=None`,
   `previous_close=None`, `market_cap=None` for every NSE ticker tested
   (`^NSEI`, `RELIANCE.NS`, `TCS.NS`). The original's third loop built its
-  entire table — price, change, market cap — from `fast_info` and therefore
+  entire table - price, change, market cap - from `fast_info` and therefore
   printed a 15-row table of `None`. `fast_info` is not used anywhere in this
   repo, and the market-cap column it fed is dropped: it was never real data.
 * `Ticker.info["currentPrice"]` (the first notebook cell's approach) is a
@@ -98,9 +98,9 @@ line). The 1–2 s refresh rates are gone — see rate limits below.
 ### Change % is now the day's move
 
 The original's first two loops computed "Change %" against the *previous
-1-minute bar* (`iloc[-2]`) — a 1-minute move mislabelled as the day's move.
+1-minute bar* (`iloc[-2]`) - a 1-minute move mislabelled as the day's move.
 Here Change % is always last price vs the previous trading day's close.
-(The screener notebook's version — change vs the day's first bar — was the
+(The screener notebook's version - change vs the day's first bar - was the
 move since the open, which is a third, different number again.)
 
 ### Rate limits
@@ -152,7 +152,7 @@ because of splits/bonus issues since 2025, not data errors.
 ## Structure
 
 ```
-dashboard.py                  # CLI entry point — the one polling loop
+dashboard.py                  # CLI entry point - the one polling loop
 src/
   symbols.py                  # NIFTY 50 list, watchlist, delisted notes
   fetcher.py                  # yfinance fetching, fallbacks, retry
@@ -169,15 +169,15 @@ results/
 ## Limitations / what I'd do next
 
 * The symbol list is a snapshot of the notebook's 2021-era constituents with
-  the two corrections noted above — it is not a live index-membership feed.
+  the two corrections noted above - it is not a live index-membership feed.
   NIFTY 50 rebalances periodically; the list should be re-checked against
   the current index (e.g. NSE's published constituent list) before relying
   on it as "the NIFTY 50".
 * Prices are delayed Yahoo quotes (15-minute delay rules vary), not a
-  real-time feed — fine for a movers board, not for trading.
+  real-time feed - fine for a movers board, not for trading.
 * No alerting (e.g. notify on a ±x% move) and no persistence beyond
   `--save` CSV appends; both would be small additions on top of
   `fetch_snapshot()`.
 * Intraday bars only go back one day at 1-minute granularity on Yahoo's
-  free tier, so there is no multi-day history here — a `--history` mode
+  free tier, so there is no multi-day history here - a `--history` mode
   pulling daily bars would be the way to add it.
